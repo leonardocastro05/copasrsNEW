@@ -571,3 +571,54 @@ var RESULTADO_J9_SINGAPUR = {
 };
 
 aplicarResultado(SRS.jornadas[8], RESULTADO_J9_SINGAPUR);
+
+// Resultado importado de iGP Manager: J10 Mónaco (id 70355092).
+// Claves de SRS.pilotos: "777 Cadillac Saint Laurent Kimoa" (iGP: 777 Andretti William Hill Kimoa),
+// "Williams Racing" (iGP: 03 Williams Racing) y "Сектор Газ" (iGP: Сектор Газа).
+// "89 WILLIAMS RACING TEAM" sigue fuera de la liga: NC (-5 puntos), se le asigna la P32.
+var RESULTADO_J10_MONACO = {
+  posiciones: {
+    "50 Rizia Royal Racing": 1,
+    "11 Racing Club": 2,
+    "777 Cadillac Saint Laurent Kimoa": 3,
+    "10 Scuderia Ferrari": 4,
+    "43 Williams Racing": 5,
+    "Tortuga": 6,
+    "Red Bull Argen": 7,
+    "TheGoat Ferreira": 8,
+    "55 Williams F1 Team": 9,
+    "00 CRT Competition": 10,
+    "Сектор Газ": 11,
+    "01 FORD MUSTANG": 12,
+    "17 Jordan Grand Prix": 13,
+    "24 Andretti William Hill F2": 14,
+    "Roma Astur": 15,
+    "211 Scuderia Ferrari": 16,
+    "Titán F1 Team": 17,
+    "99 Campos Racing F1": 18,
+    "00 FoxTrot GP": 19,
+    "43 Campos Racing F1": 20,
+    "Infiniti Red Bull Racing F1 Team": 21,
+    "Red Bull Racing F1 Team": 22,
+    "12 Kimoa Racing F1 Team": 23,
+    "Williams Racing": 24,
+    "83 Lotus Cars": 25,
+    "PREMA RACING": 26,
+    "50 Titan F1 Team": 27,
+    "ruiFerrari": 28,
+    "25 Kimoa Racing F1 Team": 29,
+    "72 Foxtrot GP": 30,
+    "21 Titan F1 Team by Vitality Motorsports": 31,
+    "89 WILLIAMS RACING TEAM": 32,
+  },
+  vueltaRapida: "50 Titan F1 Team",
+  combustible: null,
+  sancionados: [
+    "72 Foxtrot GP",
+    "21 Titan F1 Team by Vitality Motorsports",
+  ],
+  nc: ["89 WILLIAMS RACING TEAM"],
+  fuente: "https://igpmanager.com/app/d=result&id=70355092&tier=1&tab=race",
+};
+
+aplicarResultado(SRS.jornadas[9], RESULTADO_J10_MONACO);
