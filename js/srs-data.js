@@ -66,6 +66,74 @@
 
 };
 
+// Escuderías de la Copa: cada una agrupa 4 mánagers que corren para acumular puntos y dinero.
+// Los nombres de `pilotos` deben coincidir EXACTAMENTE con `nombre` en SRS.pilotos.
+// `capitan` es solo informativo (el mánager marcado con ©).
+// `fondo` y `texto` son los colores de la escudería: se usan en su fila de la clasificación de
+// escuderías y de fondo de cada uno de sus mánagers en la clasificación de pilotos.
+// La clasificación de escuderías se ordena por dinero; si empatan, por puntos y después por el
+// orden de esta lista.
+var ESCUDERIAS = [
+  {
+    nombre: "Ferrari",
+    fondo: "#ff2e09",
+    texto: "#101316",
+    capitan: "Rui Ferrari",
+    pilotos: ["Rui Ferrari", "Omar De Leon", "Romus Toras", "Samuel Guevara Salazar"],
+  },
+  {
+    nombre: "Kimoa Racing F1 Team",
+    fondo: "#5d0000",
+    texto: "#ffffff",
+    capitan: "Valdi CT",
+    pilotos: ["Valdi CT", "André Prov", "Jorge Fernández", "Ruben Ramirez"],
+  },
+  {
+    nombre: "Williams Racing",
+    fondo: "#0085ff",
+    texto: "#101316",
+    capitan: "Alan Campos",
+    pilotos: ["Alan Campos", "Carlos Fragoso", "Cesar Garcia roco alvarez", "Vasvo Lao"],
+  },
+  {
+    nombre: "CRT Competition",
+    fondo: "#229411",
+    texto: "#101316",
+    capitan: "Alexis Iceman",
+    pilotos: ["Alexis Iceman", "Jorge Pell", "Leoo Ferreira", "Lorena Portillo"],
+  },
+  {
+    nombre: "Foxtrot GP",
+    fondo: "#ff9900",
+    texto: "#101316",
+    capitan: "Eduardo Calvo",
+    // "Pablinho Da Silva" figura como "Pablo Núñez" en la imagen de escuderías: confirmar.
+    pilotos: ["Eduardo Calvo", "1C3M4N .", "Gonzalo Matias Salinas", "Pablinho Da Silva"],
+  },
+  {
+    nombre: "Campos Racing F1",
+    fondo: "#1a1c1e",
+    texto: "#ffffff",
+    capitan: "Cristian Ezpeleta",
+    pilotos: ["Cristian Ezpeleta", "Chema Burgués", "José Ortiz", "Юрий Клинский"],
+  },
+  {
+    nombre: "Red Bull Racing F1 Team",
+    fondo: "#102457",
+    texto: "#ffffff",
+    capitan: "Antonio Pinillos",
+    // "Roma Dos" figura como "Fran White" en la imagen de escuderías: confirmar.
+    pilotos: ["Antonio Pinillos", "Bongain François", "Bruno Leal", "Roma Dos"],
+  },
+  {
+    nombre: "Titan F1 Team",
+    fondo: "#d9d9d9",
+    texto: "#101316",
+    capitan: "Aimar Pedreira Sanchez",
+    pilotos: ["Aimar Pedreira Sanchez", "Dionysis Kalamakis", "Fab Man", "Julio Maidana"],
+  },
+];
+
 function crearJornadasTemporada() {
   var circuitos = [
     ["China", "16/11"],

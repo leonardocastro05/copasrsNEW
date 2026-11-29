@@ -20,16 +20,18 @@
     </div>
     <div class="duelos" id="duelos"></div>
     <section class="clasificacion" aria-labelledby="titulo-clasificacion">
-      <div class="section-heading">
+      <div class="clasif-head">
+        <button type="button" id="clasif-prev" class="flecha">‹</button>
         <div>
-          <p class="eyebrow">Seguimiento</p>
-          <h2 class="titulo" id="titulo-clasificacion">Clasificación</h2>
+          <p class="eyebrow" id="clasif-eyebrow"></p>
+          <h2 class="titulo" id="titulo-clasificacion"></h2>
+          <p class="section-note" id="clasif-nota"></p>
         </div>
-        <p class="section-note">Premios acumulados por mánager</p>
+        <button type="button" id="clasif-next" class="flecha">›</button>
       </div>
       <div class="tabla-wrap">
         <table>
-          <thead><tr><th>Pos.</th><th>Mánager</th><th>Puntos</th><th>Dinero acumulado</th></tr></thead>
+          <thead id="clasif-thead"></thead>
           <tbody id="clasificacion"></tbody>
         </table>
       </div>
@@ -37,6 +39,7 @@
   </main>
   <script src="js/srs-data.js"></script>
   <script src="js/perfiles.js"></script>
+  <script src="js/escuderias.js"></script>
   <script src="js/web.js"></script>
   <script>
     pintarHeader("jornadas.html");
@@ -73,12 +76,6 @@
       });
       if (j.enfrentamientos.length === 0) html = '<p class="vacio">Emparejamientos pendientes</p>';
       document.getElementById("duelos").innerHTML = html;
-      var filas = "";
-      crearClasificacion().forEach(function (fila, i) {
-        filas += "<tr><td>" + (i + 1) + "</td><td>" + linkManager(fila.nombre) +
-          "</td><td>" + fila.puntos + "</td><td>" + fila.dinero.toLocaleString("es-ES") + " €</td></tr>";
-      });
-      document.getElementById("clasificacion").innerHTML = filas;
 
       var prev = document.getElementById("prev");
       var next = document.getElementById("next");
@@ -101,6 +98,67 @@
       pintarJornada();
     });
     pintarJornada();
+
+    // Clasificación inferior: vista 0 = mánagers, vista 1 = escuderías (misma mecánica de flechas).
+    var VISTAS = [
+      {
+        eyebrow: "Pilotos",
+        titulo: "Clasificación de pilotos",
+        nota: "Premios acumulados por mánager",
+        cabecera: "<tr><th>Pos.</th><th>Mánager</th><th>Puntos</th><th>Dinero acumulado</th></tr>",
+        filas: function () {
+          var html = "";
+          crearClasificacion().forEach(function (fila, i) {
+            html += "<tr" + atributosFila(escuderiaDe(fila.nombre)) + "><td>" + (i + 1) + "</td><td>" +
+              linkManager(fila.nombre) + "</td><td>" + fila.puntos + "</td><td>" +
+              fila.dinero.toLocaleString("es-ES") + " €</td></tr>";
+          });
+          return html;
+        },
+      },
+      {
+        eyebrow: "Escuderías",
+        titulo: "Clasificación de escuderías",
+        nota: "Dinero acumulado por los mánagers de cada escudería",
+        cabecera: "<tr><th>Pos.</th><th>Escudería</th><th>Dinero acumulado</th></tr>",
+        filas: function () {
+          var html = "";
+          crearClasificacionEscuderias().forEach(function (e, i) {
+            html += "<tr" + atributosFila(e) + "><td>" + (i + 1) + "</td><td><strong>" + e.nombre +
+              "</strong></td><td>" + e.dinero.toLocaleString("es-ES") + " €</td></tr>";
+          });
+          return html;
+        },
+      },
+    ];
+    var vista = 0;
+
+    function pintarClasificacion() {
+      var v = VISTAS[vista];
+      document.getElementById("clasif-eyebrow").innerHTML = v.eyebrow + " · " + (vista + 1) + "/" + VISTAS.length;
+      document.getElementById("titulo-clasificacion").innerHTML = v.titulo;
+      document.getElementById("clasif-nota").innerHTML = v.nota;
+      document.getElementById("clasif-thead").innerHTML = v.cabecera;
+      document.getElementById("clasificacion").innerHTML = v.filas();
+      var prev = document.getElementById("clasif-prev");
+      var next = document.getElementById("clasif-next");
+      prev.disabled = vista === 0;
+      next.disabled = vista >= VISTAS.length - 1;
+      prev.setAttribute("aria-label", prev.disabled ? "No hay clasificación anterior" : "Ver " + VISTAS[vista - 1].eyebrow.toLowerCase());
+      next.setAttribute("aria-label", next.disabled ? "No hay clasificación siguiente" : "Ver " + VISTAS[vista + 1].eyebrow.toLowerCase());
+    }
+
+    document.getElementById("clasif-prev").addEventListener("click", function () {
+      if (vista <= 0) return;
+      vista--;
+      pintarClasificacion();
+    });
+    document.getElementById("clasif-next").addEventListener("click", function () {
+      if (vista >= VISTAS.length - 1) return;
+      vista++;
+      pintarClasificacion();
+    });
+    pintarClasificacion();
   </script>
 </body>
 </html>
