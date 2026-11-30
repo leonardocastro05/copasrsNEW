@@ -690,3 +690,55 @@ var RESULTADO_J10_MONACO = {
 };
 
 aplicarResultado(SRS.jornadas[9], RESULTADO_J10_MONACO);
+// Resultado importado de iGP Manager: J11 Australia (id 70355093, deducido de la secuencia).
+// Claves de SRS.pilotos: "777 Cadillac Saint Laurent Kimoa" (iGP: 777 Andretti William Hill Kimoa),
+// "Williams Racing" (iGP: 03 Williams Racing) y "Сектор Газ" (iGP: Сектор Газа).
+// "242 Subaru Mercado Libre F1" (P31 en iGP) no es equipo de la Copa y no se incluye.
+// "89 WILLIAMS RACING TEAM" sigue fuera de la liga: NC (-5 puntos), se le asigna la P33.
+var RESULTADO_J11_AUSTRALIA = {
+  posiciones: {
+    "Сектор Газ": 1,
+    "43 Williams Racing": 2,
+    "TheGoat Ferreira": 3,
+    "777 Cadillac Saint Laurent Kimoa": 4,
+    "25 Kimoa Racing F1 Team": 5,
+    "50 Rizia Royal Racing": 6,
+    "17 Jordan Grand Prix": 7,
+    "00 CRT Competition": 8,
+    "Infiniti Red Bull Racing F1 Team": 9,
+    "55 Williams F1 Team": 10,
+    "10 Scuderia Ferrari": 11,
+    "24 Andretti William Hill F2": 12,
+    "Tortuga": 13,
+    "211 Scuderia Ferrari": 14,
+    "11 Racing Club": 15,
+    "43 Campos Racing F1": 16,
+    "Roma Astur": 17,
+    "99 Campos Racing F1": 18,
+    "Williams Racing": 19,
+    "12 Kimoa Racing F1 Team": 20,
+    "50 Titan F1 Team": 21,
+    "21 Titan F1 Team by Vitality Motorsports": 22,
+    "Titán F1 Team": 23,
+    "83 Lotus Cars": 24,
+    "PREMA RACING": 25,
+    "72 Foxtrot GP": 26,
+    "ruiFerrari": 27,
+    "Red Bull Racing F1 Team": 28,
+    "Red Bull Argen": 29,
+    "01 FORD MUSTANG": 30,
+    "00 FoxTrot GP": 32,
+    "89 WILLIAMS RACING TEAM": 33,
+  },
+  vueltaRapida: "12 Kimoa Racing F1 Team",
+  combustible: null,
+  sancionados: [
+    "Red Bull Argen",
+    "01 FORD MUSTANG",
+    "00 FoxTrot GP",
+  ],
+  nc: ["89 WILLIAMS RACING TEAM"],
+  fuente: "https://igpmanager.com/app/d=result&id=70355093&tier=1&tab=race",
+};
+
+aplicarResultado(SRS.jornadas[10], RESULTADO_J11_AUSTRALIA);
