@@ -747,7 +747,7 @@ aplicarResultado(SRS.jornadas[10], RESULTADO_J11_AUSTRALIA);
 // "Williams Racing" (iGP: 03 Williams Racing) y "Сектор Газ" (iGP: Сектор Газа).
 // "242 Subaru Mercado Libre F1" (P32 en iGP) no es equipo de la Copa y no se incluye.
 // "89 WILLIAMS RACING TEAM" sigue fuera de la liga: NC (-5 puntos), se le asigna la P33.
-var RESULTADO_J12_ABU_DABI = {
+var RESULTADO_J12_ABU_DHABI = {
   posiciones: {
     "Сектор Газ": 1,
     "17 Jordan Grand Prix": 2,
