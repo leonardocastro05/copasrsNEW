@@ -78,37 +78,50 @@ var COCHES = {
 };
 
 // ── ELIMINATORIAS ───────────────────────────────────────────
-// ronda: 0 = dieciseisavos, 1 = octavos, 2 = cuartos, 3 = semis, 4 = final
+// ronda: 0 = ronda inicial, 1 = segunda ronda, 2 = tercera ronda, 3 = semis, 4 = final
 var BRACKET = {
-  ronda: 0,
+  ronda: 1,
   retirados: ["Omar De Leon", "Jorge Pell"],
   sorteo: {
     fecha: "03/12/2026",
     metodo: "Sorteo uniforme Fisher-Yates con crypto.randomInt; sin restricciones por escudería",
   },
+  resultadoPrimeraRonda: {
+    fuente: "https://igpmanager.com/app/d=result&id=70355096&tab=race",
+    fecha: "03/12/2026",
+    criterio: "Orden oficial de llegada; los abandonos por combustible conservan el orden publicado",
+  },
   upper: {
     nombres: ["Octavos", "Cuartos", "Semis"],
     cantidad: [8, 4, 2],
     cruces: [[
-      ["Lorena Portillo", "Roma Dos", null],
-      ["Antonio Pinillos", "Fab Man", null],
-      ["Valdi CT", "Romus Toras", null],
-      ["Юрий Клинский", "Vasvo Lao", null],
-      ["Gonzalo Matias Salinas", "André Prov", null],
-      ["Chema Burgués", "Alan Campos", null],
-      ["José Ortiz", "Leoo Ferreira", null],
-      ["Alexis Iceman", "Bruno Leal", null],
-    ], [], []],
+      ["Lorena Portillo", "Roma Dos", "A"],
+      ["Antonio Pinillos", "Fab Man", "A"],
+      ["Valdi CT", "Romus Toras", "A"],
+      ["Юрий Клинский", "Vasvo Lao", "B"],
+      ["Gonzalo Matias Salinas", "André Prov", "B"],
+      ["Chema Burgués", "Alan Campos", "B"],
+      ["José Ortiz", "Leoo Ferreira", "B"],
+      ["Alexis Iceman", "Bruno Leal", "A"],
+    ], [
+      ["Lorena Portillo", "Antonio Pinillos", null],
+      ["Valdi CT", "Vasvo Lao", null],
+      ["André Prov", "Alan Campos", null],
+      ["Leoo Ferreira", "Alexis Iceman", null],
+    ], []],
   },
   lower: {
-    nombres: ["Lower round 1", "Lower round 2", "Lower final"],
+    nombres: ["Cuartos", "Semifinales", "Final lower"],
     cantidad: [4, 2, 1],
     cruces: [[
-      ["Ruben Ramirez", "Pablinho Da Silva", null],
-      ["Julio Maidana", "Jorge Fernández", null],
-      ["Samuel Guevara Salazar", "Rui Ferrari", null],
-      ["Aimar Pedreira Sanchez", "Cristian Ezpeleta", null],
-    ], [], []],
+      ["Ruben Ramirez", "Pablinho Da Silva", "A"],
+      ["Julio Maidana", "Jorge Fernández", "B"],
+      ["Samuel Guevara Salazar", "Rui Ferrari", "A"],
+      ["Aimar Pedreira Sanchez", "Cristian Ezpeleta", "A"],
+    ], [
+      ["Ruben Ramirez", "Jorge Fernández", null],
+      ["Samuel Guevara Salazar", "Aimar Pedreira Sanchez", null],
+    ], []],
   },
   final: null,
   finalGanador: null,
