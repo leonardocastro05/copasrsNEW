@@ -81,15 +81,34 @@ var COCHES = {
 // ronda: 0 = dieciseisavos, 1 = octavos, 2 = cuartos, 3 = semis, 4 = final
 var BRACKET = {
   ronda: 0,
+  retirados: ["Omar De Leon", "Jorge Pell"],
+  sorteo: {
+    fecha: "03/12/2026",
+    metodo: "Sorteo uniforme Fisher-Yates con crypto.randomInt; sin restricciones por escudería",
+  },
   upper: {
     nombres: ["Octavos", "Cuartos", "Semis"],
     cantidad: [8, 4, 2],
-    cruces: [[], [], []],
+    cruces: [[
+      ["Lorena Portillo", "Roma Dos", null],
+      ["Antonio Pinillos", "Fab Man", null],
+      ["Valdi CT", "Romus Toras", null],
+      ["Юрий Клинский", "Vasvo Lao", null],
+      ["Gonzalo Matias Salinas", "André Prov", null],
+      ["Chema Burgués", "Alan Campos", null],
+      ["José Ortiz", "Leoo Ferreira", null],
+      ["Alexis Iceman", "Bruno Leal", null],
+    ], [], []],
   },
   lower: {
     nombres: ["Lower round 1", "Lower round 2", "Lower final"],
     cantidad: [4, 2, 1],
-    cruces: [[], [], []],
+    cruces: [[
+      ["Ruben Ramirez", "Pablinho Da Silva", null],
+      ["Julio Maidana", "Jorge Fernández", null],
+      ["Samuel Guevara Salazar", "Rui Ferrari", null],
+      ["Aimar Pedreira Sanchez", "Cristian Ezpeleta", null],
+    ], [], []],
   },
   final: null,
   finalGanador: null,

@@ -1,6 +1,42 @@
 // Cuadro de eliminatorias: pinta upper bracket, lower bracket y, cuando existe, la Gran final.
 pintarHeader("eliminatorias.html");
 
+function pintarClasificacionPlayoffs() {
+  var retirados = BRACKET.retirados || [];
+  var clasificacion = crearClasificacion();
+  var puestoElegible = 0;
+  var html = "";
+
+  clasificacion.forEach(function (fila) {
+    var retirado = retirados.indexOf(fila.nombre) !== -1;
+    var puesto = "-";
+    var acceso = "Retirado";
+    var clase = "retirado";
+
+    if (!retirado) {
+      puestoElegible++;
+      puesto = puestoElegible;
+      if (puestoElegible <= 16) {
+        acceso = "Upper bracket";
+        clase = "upper";
+      } else if (puestoElegible <= 24) {
+        acceso = "Lower bracket";
+        clase = "lower";
+      } else {
+        acceso = "No clasifica";
+        clase = "fuera";
+      }
+    }
+
+    html += '<tr' + (retirado ? ' class="playoff-retirado"' : "") + "><td>" + puesto +
+      "</td><td>" + linkManager(fila.nombre) + "</td><td>" + fila.puntos + "</td><td>" +
+      fila.dinero.toLocaleString("es-ES") + ' €</td><td><span class="playoff-status ' +
+      clase + '">' + acceso + "</span></td></tr>";
+  });
+
+  document.getElementById("clasificacion-playoffs").innerHTML = html;
+}
+
 function pintarRama(rama, titulo) {
   var html = '<section class="bracket-zone"><div class="bracket-zone-head"><h2>' + titulo + '</h2><span>En curso</span></div><div class="arbol">';
   rama.nombres.forEach(function (nombre, r) {
@@ -20,6 +56,9 @@ function pintarRama(rama, titulo) {
   return html + "</div></section>";
 }
 
+pintarClasificacionPlayoffs();
+document.getElementById("sorteo-info").textContent = "Sorteo fijado el " +
+  BRACKET.sorteo.fecha + ": " + BRACKET.sorteo.metodo + ".";
 var html = pintarRama(BRACKET.upper, "Upper bracket") + pintarRama(BRACKET.lower, "Lower bracket");
 
 // La Gran final solo se pinta cuando BRACKET.final tiene finalistas (es un 1v1v1: 3 plazas).

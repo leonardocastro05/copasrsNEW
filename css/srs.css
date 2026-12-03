@@ -97,6 +97,13 @@ main.ancho { max-width: 1440px; }
 .fila-esc td:first-child { color: var(--fila-txt); font-weight: 800; }
 .fila-esc .mgr:hover { color: inherit; opacity: .75; }
 .tabla-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.playoff-clasificacion { margin: 24px 0 42px; }
+.playoff-status { font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.playoff-status.upper { color: #267334; }
+.playoff-status.lower { color: #7450a5; }
+.playoff-status.fuera { color: var(--muted); }
+.playoff-status.retirado { color: #a33a32; }
+.playoff-retirado { opacity: .65; }
 table { border-collapse: collapse; min-width: 560px; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 13px 16px; text-align: left; }
 th { color: var(--muted); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }

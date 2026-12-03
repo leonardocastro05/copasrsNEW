@@ -791,4 +791,54 @@ var RESULTADO_J12_ABU_DHABI = {
   fuente: "https://igpmanager.com/app/d=result&id=70355094&tier=1&tab=race",
 };
 
-aplicarResultado(SRS.jornadas[11], RESULTADO_J12_ABU_DABI);
+aplicarResultado(SRS.jornadas[11], RESULTADO_J12_ABU_DHABI);
+// Resultado importado de iGP Manager: J13 Hungría (id 70355095).
+// Los equipos externos a la Copa se omiten; los equipos sin registro quedan como NC.
+var RESULTADO_J13_HUNGRIA = {
+  posiciones: {
+    "Tortuga": 1,
+    "777 Cadillac Saint Laurent Kimoa": 2,
+    "17 Jordan Grand Prix": 3,
+    "TheGoat Ferreira": 4,
+    "11 Racing Club": 5,
+    "43 Williams Racing": 6,
+    "Infiniti Red Bull Racing F1 Team": 7,
+    "00 CRT Competition": 8,
+    "01 FORD MUSTANG": 9,
+    "211 Scuderia Ferrari": 10,
+    "Roma Astur": 11,
+    "24 Andretti William Hill F2": 12,
+    "72 Foxtrot GP": 13,
+    "Red Bull Argen": 14,
+    "25 Kimoa Racing F1 Team": 15,
+    "50 Rizia Royal Racing": 16,
+    "55 Williams F1 Team": 17,
+    "Red Bull Racing F1 Team": 18,
+    "Сектор Газ": 19,
+    "43 Campos Racing F1": 20,
+    "12 Kimoa Racing F1 Team": 21,
+    "10 Scuderia Ferrari": 22,
+    "Titán F1 Team": 23,
+    "50 Titan F1 Team": 24,
+    "99 Campos Racing F1": 25,
+    "PREMA RACING": 27,
+    "00 FoxTrot GP": 28,
+    "21 Titan F1 Team by Vitality Motorsports": 29,
+    "Williams Racing": 30,
+    "ruiFerrari": 31,
+    "83 Lotus Cars": 33,
+    "89 WILLIAMS RACING TEAM": 33,
+  },
+  vueltaRapida: "PREMA RACING",
+  combustible: null,
+  sancionados: [
+    "00 FoxTrot GP",
+    "21 Titan F1 Team by Vitality Motorsports",
+    "Williams Racing",
+    "ruiFerrari",
+  ],
+  nc: ["83 Lotus Cars", "89 WILLIAMS RACING TEAM"],
+  fuente: "https://igpmanager.com/app/d=result&id=70355095&tier=1&tab=race",
+};
+
+aplicarResultado(SRS.jornadas[12], RESULTADO_J13_HUNGRIA);
