@@ -78,9 +78,9 @@ var COCHES = {
 };
 
 // ── ELIMINATORIAS ───────────────────────────────────────────
-// ronda: 0 = ronda inicial, 1 = segunda ronda, 2 = tercera ronda, 3 = semis, 4 = final
+// ronda: 0 = upper octavos/lower cuartos, 1 = upper cuartos/lower semis, 2 = upper semis/lower final
 var BRACKET = {
-  ronda: 1,
+  ronda: 2,
   retirados: ["Omar De Leon", "Jorge Pell"],
   sorteo: {
     fecha: "03/12/2026",
@@ -90,6 +90,11 @@ var BRACKET = {
     fuente: "https://igpmanager.com/app/d=result&id=70355096&tab=race",
     fecha: "03/12/2026",
     criterio: "Orden oficial de llegada; los abandonos por combustible conservan el orden publicado",
+  },
+  resultadoSegundaRonda: {
+    fuente: "https://igpmanager.com/app/d=result&id=70355097&tab=race",
+    fecha: "04/12/2026",
+    criterio: "Orden oficial de llegada",
   },
   upper: {
     nombres: ["Octavos", "Cuartos", "Semis"],
@@ -104,11 +109,14 @@ var BRACKET = {
       ["José Ortiz", "Leoo Ferreira", "B"],
       ["Alexis Iceman", "Bruno Leal", "A"],
     ], [
-      ["Lorena Portillo", "Antonio Pinillos", null],
-      ["Valdi CT", "Vasvo Lao", null],
-      ["André Prov", "Alan Campos", null],
-      ["Leoo Ferreira", "Alexis Iceman", null],
-    ], []],
+      ["Lorena Portillo", "Antonio Pinillos", "A"],
+      ["Valdi CT", "Vasvo Lao", "B"],
+      ["André Prov", "Alan Campos", "B"],
+      ["Leoo Ferreira", "Alexis Iceman", "B"],
+    ], [
+      ["Lorena Portillo", "Vasvo Lao", null],
+      ["Alan Campos", "Alexis Iceman", null],
+    ]],
   },
   lower: {
     nombres: ["Cuartos", "Semifinales", "Final lower"],
@@ -119,9 +127,11 @@ var BRACKET = {
       ["Samuel Guevara Salazar", "Rui Ferrari", "A"],
       ["Aimar Pedreira Sanchez", "Cristian Ezpeleta", "A"],
     ], [
-      ["Ruben Ramirez", "Jorge Fernández", null],
-      ["Samuel Guevara Salazar", "Aimar Pedreira Sanchez", null],
-    ], []],
+      ["Ruben Ramirez", "Jorge Fernández", "B"],
+      ["Samuel Guevara Salazar", "Aimar Pedreira Sanchez", "B"],
+    ], [
+      ["Jorge Fernández", "Aimar Pedreira Sanchez", null],
+    ]],
   },
   final: null,
   finalGanador: null,
