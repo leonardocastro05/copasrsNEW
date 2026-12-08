@@ -1,4 +1,4 @@
-// Podio de la Gran final: popup a pantalla grande con la página desenfocada y confeti.
+// Podio de la final de Copa: popup a pantalla grande con la página desenfocada y confeti.
 // Se activa cuando BRACKET.podio tiene 3 nombres: [campeón, subcampeón, tercero].
 // Sale solo una vez por visitante (localStorage) y queda un botón "Ver podio" para repetirlo.
 
@@ -31,7 +31,7 @@ function podioCrear() {
     '<canvas class="podio-confeti" aria-hidden="true"></canvas>' +
     '<div class="podio-popup" role="dialog" aria-modal="true" aria-labelledby="podio-titulo">' +
     '<button type="button" class="podio-cerrar" aria-label="Cerrar">✕</button>' +
-    '<p class="podio-kicker">Gran final</p>' +
+    '<p class="podio-kicker">FINAL COPA T42</p>' +
     '<h2 id="podio-titulo">¡Tenemos <span>campeón!</span></h2>' +
     '<p class="podio-sub">El podio de la Copa SRS</p>' +
     '<div class="podio-grid">' +

@@ -78,9 +78,9 @@ var COCHES = {
 };
 
 // ── ELIMINATORIAS ───────────────────────────────────────────
-// ronda: 0 = upper octavos/lower cuartos, 1 = upper cuartos/lower semis, 2 = upper semis/lower final, 3 = final de Copa
+// ronda: 0 = upper octavos/lower cuartos, 1 = upper cuartos/lower semis, 2 = upper semis/lower final, 3 = final de Copa, 4 = final resuelta
 var BRACKET = {
-  ronda: 3,
+  ronda: 4,
   retirados: ["Omar De Leon", "Jorge Pell"],
   sorteo: {
     fecha: "03/12/2026",
@@ -101,6 +101,15 @@ var BRACKET = {
     fecha: "07/12/2026",
     vueltaRapida: "Tortuga",
     criterio: "Orden oficial de llegada",
+  },
+  resultadoFinal: {
+    fuente: "Captura de resultados de iGP Manager compartida por el usuario",
+    criterio: "Orden oficial de llegada entre los tres finalistas de Copa",
+    posiciones: {
+      "Alan Campos": 1,
+      "Vasvo Lao": 12,
+      "Aimar Pedreira Sanchez": 18,
+    },
   },
   upper: {
     nombres: ["Octavos", "Cuartos", "Semis"],
@@ -140,5 +149,6 @@ var BRACKET = {
     ]],
   },
   final: ["Vasvo Lao", "Alan Campos", "Aimar Pedreira Sanchez"],
-  finalGanador: null,
+  finalGanador: "Alan Campos",
+  podio: ["Alan Campos", "Vasvo Lao", "Aimar Pedreira Sanchez"],
 };
