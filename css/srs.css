@@ -114,14 +114,24 @@ tr:last-child td { border-bottom: 0; }
 .arbol { display: flex; gap: 26px; min-height: 70vh; overflow-x: auto; padding: 10px 10px 30px; }
 .bracket-zone { background: rgba(255, 255, 255, .55); border: 1px solid var(--line); border-radius: 20px; margin-bottom: 24px; padding: 22px; }
 .bracket-zone-head { align-items: center; display: flex; justify-content: space-between; margin-bottom: 6px; }
-.bracket-zone-head h2, .bracket-final h2 { font-size: 1.1rem; letter-spacing: -.03em; }
+.bracket-zone-head h2 { font-size: 1.1rem; letter-spacing: -.03em; }
 .bracket-zone-head span { background: #f2f9d9; border-radius: 999px; color: var(--accent-dark); font-size: .68rem; font-weight: 800; padding: 6px 10px; text-transform: uppercase; }
-.bracket-final { background: var(--ink); border-radius: 20px; color: #fff; margin: 24px auto 0; max-width: 290px; padding: 22px; }
-.bracket-final h2 { color: var(--accent); margin-bottom: 14px; text-align: center; }
-.bracket-final .match { background: var(--ink); border-color: #4d2424; }
+.bracket-final { background: radial-gradient(ellipse at 90% 0, rgba(212, 20, 28, .2), transparent 38%), linear-gradient(115deg, #101316, #191719); border: 1px solid #392326; border-radius: 22px; box-shadow: inset 0 3px 0 var(--accent-dark); color: #fff; margin: 24px 0 0; overflow: hidden; padding: clamp(24px, 4vw, 42px); position: relative; }
+.bracket-final::after { border: 1px solid rgba(255, 207, 34, .12); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255, 207, 34, .025), 0 0 0 56px rgba(255, 207, 34, .02); content: ""; height: 190px; pointer-events: none; position: absolute; right: -45px; top: -105px; width: 190px; }
+.bracket-final-head { align-items: center; display: flex; justify-content: space-between; margin-bottom: 24px; position: relative; z-index: 1; }
+.bracket-final-kicker { color: #c4b8b5; font-size: .68rem; font-weight: 800; letter-spacing: .16em; margin-bottom: 6px; text-transform: uppercase; }
+.bracket-final h2 { color: var(--accent); font-size: clamp(1.35rem, 3vw, 1.85rem); letter-spacing: -.04em; }
+.bracket-final-mark { align-items: center; border: 1px solid rgba(255, 207, 34, .35); border-radius: 999px; color: var(--accent); display: inline-flex; font-size: .68rem; font-weight: 850; gap: 9px; letter-spacing: .12em; padding: 9px 13px; position: relative; z-index: 1; }
+.bracket-final-mark i { background: var(--accent-dark); border-radius: 50%; height: 5px; width: 5px; }
+.bracket-final .match { background: transparent; border: 0; counter-reset: finalista; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; z-index: 1; }
+.bracket-final .match.final { border: 0; }
+.bracket-final .slot { background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .11); border-radius: 13px; counter-increment: finalista; display: flex; flex-direction: column; font-size: .95rem; gap: 14px; justify-content: center; min-height: 104px; padding: 18px 20px; transition: background .2s, border-color .2s, transform .2s; }
+.bracket-final .slot:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 207, 34, .45); transform: translateY(-2px); }
+.bracket-final .slot::before { color: var(--accent); content: "FINALISTA 0" counter(finalista); font-size: .62rem; font-weight: 850; letter-spacing: .13em; }
+.bracket-final .slot::after { background: linear-gradient(90deg, var(--accent-dark), transparent); content: ""; height: 2px; width: 34px; }
 .bracket-final .mgr, .bracket-final .mgr:visited { color: #fff; }
 .bracket-final .mgr:hover { color: var(--accent); }
-.bracket-final .slot + .slot { border-color: #4d2424; }
+.bracket-final .slot + .slot { border-top: 1px solid rgba(255, 255, 255, .11); }
 .col { display: flex; flex: 1; flex-direction: column; min-width: 230px; }
 .col h3 { color: var(--muted); font-size: .72rem; letter-spacing: .12em; margin-bottom: 12px; text-align: center; text-transform: uppercase; }
 .partidos { display: flex; flex: 1; flex-direction: column; gap: 10px; justify-content: space-around; }
@@ -150,6 +160,10 @@ tr:last-child td { border-bottom: 0; }
   .site-header nav a { padding: 8px 9px; }
   .site-header nav a[href*="historia"] { display: none; }
   main { padding: 32px 16px 60px; }
+  .bracket-final-head { align-items: flex-start; }
+  .bracket-final-mark { font-size: .6rem; padding: 7px 9px; }
+  .bracket-final .match { grid-template-columns: 1fr; }
+  .bracket-final .slot { min-height: 82px; }
   .hero { min-height: 470px; padding: 30px; }
   .hero-art { bottom: 28px; padding: 0; position: absolute; right: 28px; }
   .hero-number { font-size: 7rem; }
