@@ -78,9 +78,9 @@ var COCHES = {
 };
 
 // ── ELIMINATORIAS ───────────────────────────────────────────
-// ronda: 0 = upper octavos/lower cuartos, 1 = upper cuartos/lower semis, 2 = upper semis/lower final
+// ronda: 0 = upper octavos/lower cuartos, 1 = upper cuartos/lower semis, 2 = upper semis/lower final, 3 = final de Copa
 var BRACKET = {
-  ronda: 2,
+  ronda: 3,
   retirados: ["Omar De Leon", "Jorge Pell"],
   sorteo: {
     fecha: "03/12/2026",
@@ -94,6 +94,12 @@ var BRACKET = {
   resultadoSegundaRonda: {
     fuente: "https://igpmanager.com/app/d=result&id=70355097&tab=race",
     fecha: "04/12/2026",
+    criterio: "Orden oficial de llegada",
+  },
+  resultadoTerceraRonda: {
+    fuente: "Captura de resultados de iGP Manager compartida por el usuario",
+    fecha: "07/12/2026",
+    vueltaRapida: "Tortuga",
     criterio: "Orden oficial de llegada",
   },
   upper: {
@@ -114,8 +120,8 @@ var BRACKET = {
       ["André Prov", "Alan Campos", "B"],
       ["Leoo Ferreira", "Alexis Iceman", "B"],
     ], [
-      ["Lorena Portillo", "Vasvo Lao", null],
-      ["Alan Campos", "Alexis Iceman", null],
+      ["Lorena Portillo", "Vasvo Lao", "B"],
+      ["Alan Campos", "Alexis Iceman", "A"],
     ]],
   },
   lower: {
@@ -130,9 +136,9 @@ var BRACKET = {
       ["Ruben Ramirez", "Jorge Fernández", "B"],
       ["Samuel Guevara Salazar", "Aimar Pedreira Sanchez", "B"],
     ], [
-      ["Jorge Fernández", "Aimar Pedreira Sanchez", null],
+      ["Jorge Fernández", "Aimar Pedreira Sanchez", "B"],
     ]],
   },
-  final: null,
+  final: ["Vasvo Lao", "Alan Campos", "Aimar Pedreira Sanchez"],
   finalGanador: null,
 };

@@ -63,7 +63,7 @@ var html = pintarRama(BRACKET.upper, "Upper bracket") + pintarRama(BRACKET.lower
 
 // La Gran final solo se pinta cuando BRACKET.final tiene finalistas (es un 1v1v1: 3 plazas).
 if (BRACKET.final && BRACKET.final.length) {
-  html += '<section class="bracket-final"><h2>Gran final</h2><div class="match final">' +
+  html += '<section class="bracket-final"><h2>FINAL COPA T42</h2><div class="match final">' +
     BRACKET.final.map(function (nombre) {
       return '<div class="slot">' + (nombre && nombre !== "Por definir" ? linkManager(nombre) : "<em>Por definir</em>") + "</div>";
     }).join("") + "</div></section>";
