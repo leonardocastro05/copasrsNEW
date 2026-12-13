@@ -68,10 +68,12 @@
           : e.ganador === "B" ? "gana" : e.ganador === "A" ? "pierde" : "";
         var pa = e.posA ? "P" + e.posA : "";
         var pb = e.posB ? "P" + e.posB : "";
+        var qa = e.qualyA ? " · Q" + e.qualyA : "";
+        var qb = e.qualyB ? " · Q" + e.qualyB : "";
         html += '<div class="duelo">' +
-          '<div class="lado ' + ca + '">' + linkManager(nombreDe(e.equipoA)) + "<small>" + e.equipoA + "</small><b>" + pa + "</b></div>" +
+          '<div class="lado ' + ca + '">' + linkManager(nombreDe(e.equipoA)) + "<small>" + e.equipoA + "</small><b>" + pa + qa + "</b></div>" +
           '<div class="vs">VS</div>' +
-          '<div class="lado ' + cb + '">' + linkManager(nombreDe(e.equipoB)) + "<small>" + e.equipoB + "</small><b>" + pb + "</b></div>" +
+          '<div class="lado ' + cb + '">' + linkManager(nombreDe(e.equipoB)) + "<small>" + e.equipoB + "</small><b>" + pb + qb + "</b></div>" +
           "</div>";
       });
       if (j.enfrentamientos.length === 0) html = '<p class="vacio">Emparejamientos pendientes</p>';
@@ -80,7 +82,7 @@
       var prev = document.getElementById("prev");
       var next = document.getElementById("next");
       prev.disabled = indice === 0;
-      next.disabled = indice >= SRS.jornadas.length - 1 || !SRS.jornadas[indice + 1].completada && indice + 1 > actual;
+      next.disabled = indice >= SRS.jornadas.length - 1;
       prev.setAttribute("aria-label", prev.disabled ? "No hay jornadas anteriores" : "Ver jornada anterior");
       next.setAttribute("aria-label", next.disabled ? "No hay jornadas disponibles" : "Ver jornada siguiente");
     }
@@ -92,8 +94,6 @@
     });
     document.getElementById("next").addEventListener("click", function () {
       if (indice >= SRS.jornadas.length - 1) return;
-      var siguiente = SRS.jornadas[indice + 1];
-      if (!siguiente.completada && indice + 1 > actual) return;
       indice++;
       pintarJornada();
     });

@@ -31,7 +31,7 @@ function podioCrear() {
     '<canvas class="podio-confeti" aria-hidden="true"></canvas>' +
     '<div class="podio-popup" role="dialog" aria-modal="true" aria-labelledby="podio-titulo">' +
     '<button type="button" class="podio-cerrar" aria-label="Cerrar">✕</button>' +
-    '<p class="podio-kicker">FINAL COPA T42</p>' +
+    '<p class="podio-kicker">FINAL COPA T43</p>' +
     '<h2 id="podio-titulo">¡Tenemos <span>campeón!</span></h2>' +
     '<p class="podio-sub">El podio de la Copa SRS</p>' +
     '<div class="podio-grid">' +

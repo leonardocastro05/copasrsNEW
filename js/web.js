@@ -47,11 +47,11 @@ function pintarHeader(activa) {
 
 var INFO_HTML =
   "<h2>Cómo funciona la próxima Copa</h2>" +
-  '<div class="info-step"><b>1 · 13 jornadas</b><p>Se disputan 13 carreras en días aleatorios. En cada una, tu resultado se compara con el de tu oponente.</p></div>' +
-  '<div class="info-step"><b>2 · Sistema de puntos</b><p>Ganar el duelo suma 3 puntos. La vuelta rápida añade 1 punto. Un NC resta 5 puntos y quedarse sin combustible, sin NC, resta 2.</p></div>' +
-  '<div class="info-step"><b>3 · Dos caminos a la final</b><p>Los 16 primeros elegibles entran en la <strong>upper bracket</strong> y los 8 siguientes en la <strong>lower bracket</strong>. El resto queda fuera; los retirados conservan sus puntos históricos, pero no son elegibles.</p></div>' +
-  '<div class="info-step"><b>4 · Gran final</b><p>La final es un 1v1v1: los dos finalistas de la upper bracket más el ganador de la lower bracket.</p></div>' +
-  '<div class="info-step"><b>5 · Recompensa</b><p>La lower bracket no tiene premios económicos. Si su ganador vence la final, se lleva el premio de la Copa, pero no las recompensas previas de la upper bracket.</p></div>' +
+  '<div class="info-step"><b>1 · 18 jornadas</b><p>Se disputan 18 carreras. Los emparejamientos se sortean al azar, sin usar habilidad ni clasificación.</p></div>' +
+  '<div class="info-step"><b>2 · Sistema de puntos</b><p>La victoria suma 3 puntos; la vuelta rápida y la mejor qualy, 1 punto cada una. Sin L o NC resta 5 puntos.</p></div>' +
+  '<div class="info-step"><b>3 · Premios por jornada</b><p>Ganar cada duelo entrega 75.000 €. Los puntos por vuelta rápida, qualy o sanción no modifican el premio en dinero.</p></div>' +
+  '<div class="info-step"><b>4 · Eliminatorias</b><p>Tras la fase regular se disputan octavos (150.000 €), cuartos (170.000 €), semifinales (190.000 €) y final (300.000 €).</p></div>' +
+  '<div class="info-step"><b>5 · Escuderías</b><p>La clasificación suma el dinero acumulado por sus mánagers. No hay premio adicional de equipo.</p></div>' +
   '<button type="button" id="info-cerrar" class="btn">¡A correr!</button>';
 
 function abrirInfo() {
@@ -83,19 +83,22 @@ function infoPrimeraVisita() {
 }
 
 var PREMIOS = {
-  jornada: 50000,
-  octavos: 70000,
-  cuartos: 80000,
-  semis: 90000,
-  final: 100000,
+  jornada: 75000,
+  octavos: 150000,
+  cuartos: 170000,
+  semis: 190000,
+  final: 300000,
 };
 
 function puntosEnfrentamiento(enfrentamiento, lado) {
   var puntos = enfrentamiento.ganador === lado ? 3 : 0;
   if (enfrentamiento.vueltaRapida === lado) puntos += 1;
-  var sancion = enfrentamiento["sancion" + lado];
-  if (sancion === "NC") puntos -= 5;
-  if (sancion === "combustible") puntos -= 2;
+  var qualyA = enfrentamiento.qualyA;
+  var qualyB = enfrentamiento.qualyB;
+  if (Number.isInteger(qualyA) && qualyA > 0 && Number.isInteger(qualyB) && qualyB > 0 && qualyA !== qualyB &&
+      (lado === "A" ? qualyA < qualyB : qualyB < qualyA)) puntos += 1;
+  var sancion = (enfrentamiento["sancion" + lado] || "").toLowerCase().replace(/\s+/g, "");
+  if (sancion === "sinl" || sancion === "nc") puntos -= 5;
   return puntos;
 }
 
@@ -105,20 +108,19 @@ function ganadorDeCruce(cruce) {
 }
 
 function premioPorRonda(indice) {
-  return [PREMIOS.octavos, PREMIOS.cuartos, PREMIOS.semis][indice] || 0;
+  return [PREMIOS.octavos, PREMIOS.cuartos, PREMIOS.semis, PREMIOS.final][indice] || 0;
 }
 
 function dineroDeEliminatorias(nombre) {
   var dinero = 0;
-  var upper = BRACKET && BRACKET.upper;
-  if (upper && upper.cruces) {
-    upper.cruces.forEach(function (ronda, indice) {
-      ronda.forEach(function (cruce) {
+  var rondas = BRACKET && BRACKET.rondas;
+  if (rondas) {
+    rondas.forEach(function (ronda, indice) {
+      ronda.cruces.forEach(function (cruce) {
         if (ganadorDeCruce(cruce) === nombre) dinero += premioPorRonda(indice);
       });
     });
   }
-  if (BRACKET && BRACKET.finalGanador === nombre) dinero += PREMIOS.final;
   return dinero;
 }
 
