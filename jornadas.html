@@ -82,7 +82,7 @@
       var prev = document.getElementById("prev");
       var next = document.getElementById("next");
       prev.disabled = indice === 0;
-      next.disabled = indice >= SRS.jornadas.length - 1;
+      next.disabled = indice >= actual;
       prev.setAttribute("aria-label", prev.disabled ? "No hay jornadas anteriores" : "Ver jornada anterior");
       next.setAttribute("aria-label", next.disabled ? "No hay jornadas disponibles" : "Ver jornada siguiente");
     }
@@ -93,7 +93,7 @@
       pintarJornada();
     });
     document.getElementById("next").addEventListener("click", function () {
-      if (indice >= SRS.jornadas.length - 1) return;
+      if (indice >= actual) return;
       indice++;
       pintarJornada();
     });

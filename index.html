@@ -27,8 +27,16 @@
     </section>
     <section class="section-heading">
       <div>
+        <p class="eyebrow">Temporada 43</p>
+        <h2 class="titulo">Escuderías</h2>
+      </div>
+    </section>
+    <p class="section-note">Ocho equipos · cuatro mánagers por escudería · © indica al capitán.</p>
+    <div class="grid-esc" id="escuderias"></div>
+    <section class="section-heading">
+      <div>
         <p class="eyebrow">La parrilla</p>
-        <h2 class="titulo">Mánagers y equipos</h2>
+        <h2 class="titulo">Mánagers</h2>
       </div>
       <label class="search">
         <span>⌕</span>
@@ -40,10 +48,22 @@
   </main>
   <script src="js/srs-data.js"></script>
   <script src="js/perfiles.js"></script>
+  <script src="js/escuderias.js"></script>
   <script src="js/web.js"></script>
   <script>
     pintarHeader("index.html");
     document.getElementById("total").innerHTML = SRS.pilotos.length;
+    var escuderiasHtml = "";
+    ESCUDERIAS.forEach(function (escuderia) {
+      escuderiasHtml += '<article class="card-esc" style="--fila-bg:' + escuderia.fondo +
+        ";--fila-txt:" + escuderia.texto + '"><h3>' + escuderia.nombre + "</h3><ul>" +
+        escuderia.pilotos.map(function (nombre) {
+          var capitan = nombre === escuderia.capitan;
+          return "<li>" + (capitan ? '<span aria-label="Capitán">© </span>' : "") +
+            '<a href="' + urlManager(nombre) + '" target="_blank" rel="noopener">' + nombre + "</a></li>";
+        }).join("") + "</ul></article>";
+    });
+    document.getElementById("escuderias").innerHTML = escuderiasHtml;
     var html = "";
     SRS.pilotos.forEach(function (p, i) {
       html += '<a class="card-mgr" href="' + urlManager(p.nombre) + '" target="_blank" rel="noopener">' +
