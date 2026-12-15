@@ -5,7 +5,7 @@ const SRS = {
     { pos: 2, nombre: "Fab Man", equipo: "11 Racing Club" },
     { pos: 3, nombre: "Romus Toras", equipo: "50 Rizia Royal Racing" },
     { pos: 4, nombre: "Alan Campos", equipo: "43 Williams Racing" },
-    { pos: 5, nombre: "Leo Ferreira", equipo: "TheGoat Ferreira" },
+    { pos: 5, nombre: "Leoo Ferreira", equipo: "TheGoat Ferreira" },
     { pos: 6, nombre: "André Prov", equipo: "Tortuga" },
     { pos: 7, nombre: "Юрий Клинских", equipo: "Сектор Газа" },
     { pos: 8, nombre: "Lorena Portillo", equipo: "01 FORD MUSTANG" },
@@ -13,26 +13,26 @@ const SRS = {
     { pos: 10, nombre: "Samuel Guevara Salazar", equipo: "211 Scuderia Ferrari" },
     { pos: 11, nombre: "Alexis Iceman", equipo: "00 CRT Competition" },
     { pos: 12, nombre: "Bruno Leal", equipo: "Red Bull Argen" },
-    { pos: 13, nombre: "Ruben Ramirez", equipo: "25 Alpine OxxO Kimoa" },
-    { pos: 14, nombre: "Fran White", equipo: "Roma Astur" },
+    { pos: 13, nombre: "Ruben Ramirez", equipo: "25 Alpine OxxO" },
+    { pos: 14, nombre: "Roma Dos", equipo: "Roma Astur" },
     { pos: 15, nombre: "José Ortiz", equipo: "43 Campos Racing F1" },
-    { pos: 16, nombre: "Bongain François", equipo: "Red Bull Racing F1 Team" },
+    { pos: 16, nombre: "Bongain François", equipo: "83 Foxtrot" },
     { pos: 17, nombre: "Cristian Ezpeleta", equipo: "99 Campos Racing F1" },
-    { pos: 18, nombre: "Carlos Fragoso", equipo: "03 Williams Racing" },
+    { pos: 18, nombre: "Carlos Fragoso", equipo: "03 Kimoa Racing" },
     { pos: 19, nombre: "Jorge Fernández", equipo: "12 Kimoa Racing F1 Team" },
     { pos: 20, nombre: "Aimar Pedreira Sanchez", equipo: "Titán F1 Team" },
-    { pos: 21, nombre: "Dionysis Kalamakis", equipo: "21 Titan F1 Team by Vitality Motorsports" },
-    { pos: 22, nombre: "Julio Maidana", equipo: "50 Titan F1 Team" },
+    { pos: 21, nombre: "Dionysis Kalamakis", equipo: "21 Scuderia Ferrari by Vitality Motorsports" },
+    { pos: 22, nombre: "Julio Maidana", equipo: "50 CRT F1 Team" },
     { pos: 23, nombre: "1C3M4N .", equipo: "PREMA RACING" },
-    { pos: 24, nombre: "Ramonet Triki Trake", equipo: "Ferrari F1" },
-    { pos: 25, nombre: "Francesco Di Molfetta", equipo: "Patria Italia" },
-    { pos: 26, nombre: "Leandro Fernández", equipo: "71 Maserati West Marlboro" },
+    { pos: 24, nombre: "Ramonet Triki Trake", equipo: "WILLIAMS RACIN 20" },
+    { pos: 25, nombre: "Milite Ignoto", equipo: "Patria Italia" },
+    { pos: 26, nombre: "Leandro Fernández", equipo: "71 Scuderia Ferrari" },
     { pos: 27, nombre: "Antonio Pinillos", equipo: "Infiniti Red Bull Racing F1 Team" },
-    { pos: 28, nombre: "Javier Fernández", equipo: "68 Aston Martin Crypto.com" },
+    { pos: 28, nombre: "Jᴀᴠɪᴇʀ Gɪᴏᴠɪɴᴀᴢᴢɪ", equipo: "313 Scuderia Ferrari" },
     { pos: 29, nombre: "Blake Ezeh", equipo: "260 BRAWN Allwyn Academy" },
-    { pos: 30, nombre: "Chema Burgués", equipo: "24 NISSAN PIONEER" },
-    { pos: 31, nombre: "Matias Salinas", equipo: "17 Jordan Grand Prix" },
-    { pos: 32, nombre: "Álvaro Redondo", equipo: "36 CTC VCR FTSE" },
+    { pos: 30, nombre: "Chema Burgues", equipo: "24 NISSAN PIONEER" },
+    { pos: 31, nombre: "Gonzalo Matias Salinas", equipo: "17 Jordan Grand Prix" },
+    { pos: 32, nombre: "Álvaro Redondo", equipo: "36 RBRF1 FTSE" },
   ],
   jornadas: [],
 };
@@ -47,10 +47,10 @@ var ESCUDERIAS = [
   },
   {
     nombre: "Titan F1 Team",
-    fondo: "#555555",
+    fondo: "#4b9a50",
     texto: "#ffffff",
     capitan: "Aimar Pedreira Sanchez",
-    pilotos: ["Aimar Pedreira Sanchez", "1C3M4N .", "Fab Man", "Francesco Di Molfetta"],
+    pilotos: ["Aimar Pedreira Sanchez", "1C3M4N .", "Fab Man", "Milite Ignoto"],
   },
   {
     nombre: "Red Bull Racing F1 Team",
@@ -70,29 +70,29 @@ var ESCUDERIAS = [
     nombre: "Foxtrot GP",
     fondo: "#a65300",
     texto: "#ffffff",
-    capitan: "Matias Salinas",
-    pilotos: ["Matias Salinas", "Blake Ezeh", "Bongain François", "Юрий Клинских"],
+    capitan: "Gonzalo Matias Salinas",
+    pilotos: ["Gonzalo Matias Salinas", "Blake Ezeh", "Bongain François", "Юрий Клинских"],
   },
   {
     nombre: "Ferrari",
     fondo: "#c91e0b",
     texto: "#ffffff",
     capitan: "Samuel Guevara Salazar",
-    pilotos: ["Samuel Guevara Salazar", "Dionysis Kalamakis", "Javier Fernández", "Leandro Fernández"],
+    pilotos: ["Samuel Guevara Salazar", "Dionysis Kalamakis", "Jᴀᴠɪᴇʀ Gɪᴏᴠɪɴᴀᴢᴢɪ", "Leandro Fernández"],
   },
   {
     nombre: "CRT Competition",
     fondo: "#006b00",
     texto: "#ffffff",
     capitan: "Alexis Iceman",
-    pilotos: ["Alexis Iceman", "Fran White", "Julio Maidana", "Leo Ferreira"],
+    pilotos: ["Alexis Iceman", "Roma Dos", "Julio Maidana", "Leoo Ferreira"],
   },
   {
     nombre: "Campos Racing F1",
     fondo: "#111315",
     texto: "#ffffff",
     capitan: "Cristian Ezpeleta",
-    pilotos: ["Cristian Ezpeleta", "Chema Burgués", "José Ortiz", "Romus Toras"],
+    pilotos: ["Cristian Ezpeleta", "Chema Burgues", "José Ortiz", "Romus Toras"],
   },
 ];
 
@@ -166,3 +166,108 @@ function crearJornadasTemporada() {
 }
 
 SRS.jornadas = crearJornadasTemporada();
+
+var RESULTADO_J1 = {
+  fuente: "https://igpmanager.com/app/d=result&id=70383008&tab=race",
+  vueltaRapida: "11 Racing Club",
+  sancionadosSinL: ["99 Campos Racing F1"],
+  posiciones: {
+    "01 FORD MUSTANG": 1,
+    "24 NISSAN PIONEER": 2,
+    "55 Williams F1 Team": 3,
+    "71 Scuderia Ferrari": 4,
+    "777 Renault Qatar Airways Kimoa": 5,
+    "25 Alpine OxxO": 6,
+    "43 Williams Racing": 7,
+    "50 CRT F1 Team": 8,
+    "11 Racing Club": 9,
+    "83 Foxtrot": 10,
+    "313 Scuderia Ferrari": 11,
+    "Сектор Газа": 12,
+    "03 Kimoa Racing": 13,
+    "43 Campos Racing F1": 14,
+    "17 Jordan Grand Prix": 15,
+    "50 Rizia Royal Racing": 16,
+    "211 Scuderia Ferrari": 17,
+    "Infiniti Red Bull Racing F1 Team": 18,
+    "00 CRT Competition": 19,
+    "Tortuga": 20,
+    "12 Kimoa Racing F1 Team": 21,
+    "36 RBRF1 FTSE": 22,
+    "TheGoat Ferreira": 23,
+    "Patria Italia": 24,
+    "Roma Astur": 25,
+    "Titán F1 Team": 26,
+    "PREMA RACING": 27,
+    "WILLIAMS RACIN 20": 28,
+    "21 Scuderia Ferrari by Vitality Motorsports": 29,
+    "Red Bull Argen": 30,
+    "260 BRAWN Allwyn Academy": 31,
+    "99 Campos Racing F1": 32,
+  },
+  qualy: {
+    "Red Bull Argen": 1,
+    "50 CRT F1 Team": 2,
+    "777 Renault Qatar Airways Kimoa": 3,
+    "Tortuga": 4,
+    "03 Kimoa Racing": 5,
+    "211 Scuderia Ferrari": 6,
+    "TheGoat Ferreira": 7,
+    "55 Williams F1 Team": 8,
+    "Infiniti Red Bull Racing F1 Team": 9,
+    "Patria Italia": 10,
+    "00 CRT Competition": 11,
+    "Roma Astur": 12,
+    "11 Racing Club": 13,
+    "12 Kimoa Racing F1 Team": 14,
+    "260 BRAWN Allwyn Academy": 15,
+    "WILLIAMS RACIN 20": 16,
+    "25 Alpine OxxO": 17,
+    "PREMA RACING": 18,
+    "21 Scuderia Ferrari by Vitality Motorsports": 19,
+    "Titán F1 Team": 20,
+    "36 RBRF1 FTSE": 21,
+    "71 Scuderia Ferrari": 22,
+    "43 Campos Racing F1": 23,
+    "01 FORD MUSTANG": 24,
+    "50 Rizia Royal Racing": 25,
+    "43 Williams Racing": 26,
+    "313 Scuderia Ferrari": 27,
+    "Сектор Газа": 28,
+    "99 Campos Racing F1": 29,
+    "24 NISSAN PIONEER": 30,
+    "17 Jordan Grand Prix": 31,
+    "83 Foxtrot": 32,
+  },
+};
+
+function aplicarResultadoJ1(jornada, resultado) {
+  jornada.enfrentamientos.forEach(function (enfrentamiento) {
+    var posA = resultado.posiciones[enfrentamiento.equipoA];
+    var posB = resultado.posiciones[enfrentamiento.equipoB];
+    var qualyA = resultado.qualy[enfrentamiento.equipoA];
+    var qualyB = resultado.qualy[enfrentamiento.equipoB];
+    if (!posA || !posB) return;
+    enfrentamiento.posA = posA;
+    enfrentamiento.posB = posB;
+    enfrentamiento.qualyA = qualyA || null;
+    enfrentamiento.qualyB = qualyB || null;
+    enfrentamiento.ganador = posA < posB ? "A" : "B";
+    enfrentamiento.vueltaRapida =
+      resultado.vueltaRapida === enfrentamiento.equipoA ? "A" :
+      resultado.vueltaRapida === enfrentamiento.equipoB ? "B" : null;
+    enfrentamiento.sancionA =
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoA) !== -1 ? "Sin L" : null;
+    enfrentamiento.sancionB =
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoB) !== -1 ? "Sin L" : null;
+  });
+  jornada.completada = jornada.enfrentamientos.every(function (enfrentamiento) {
+    return enfrentamiento.posA && enfrentamiento.posB;
+  });
+  jornada.resultado = {
+    fuente: resultado.fuente,
+    importado: true,
+  };
+}
+
+aplicarResultadoJ1(SRS.jornadas[0], RESULTADO_J1);
