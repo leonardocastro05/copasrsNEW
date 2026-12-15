@@ -167,6 +167,16 @@ function crearJornadasTemporada() {
 
 SRS.jornadas = crearJornadasTemporada();
 
+// Keep each matchup attached to its manager when teams rename between races.
+SRS.jornadas.forEach(function (jornada) {
+  jornada.enfrentamientos.forEach(function (enfrentamiento) {
+    var pilotoA = SRS.pilotos.find(function (piloto) { return piloto.equipo === enfrentamiento.equipoA; });
+    var pilotoB = SRS.pilotos.find(function (piloto) { return piloto.equipo === enfrentamiento.equipoB; });
+    enfrentamiento.managerA = pilotoA.nombre;
+    enfrentamiento.managerB = pilotoB.nombre;
+  });
+});
+
 var RESULTADO_J1 = {
   fuente: "https://igpmanager.com/app/d=result&id=70383008&tab=race",
   vueltaRapida: "11 Racing Club",
@@ -271,3 +281,159 @@ function aplicarResultadoJ1(jornada, resultado) {
 }
 
 aplicarResultadoJ1(SRS.jornadas[0], RESULTADO_J1);
+
+var EQUIPOS_T43_J2 = {
+  "Fab Man": "11 Racing Club",
+  "Gonzalo Matias Salinas": "17 Jordan Grand Prix",
+  "Jorge Fernández": "12 Kimoa Racing F1 Team",
+  "Юрий Клинских": "Сектор Газа",
+  "Leandro Fernández": "71 Scuderia Ferrari",
+  "Valdi CT": "777 Renault Qatar Airways Kimoa",
+  "Romus Toras": "50 Rizia Royal Racing",
+  "Leoo Ferreira": "TheGoat Ferreira",
+  "Bruno Leal": "Red Bull Argen",
+  "Milite Ignoto": "Patria Italia",
+  "Lorena Portillo": "01 FORD MUSTANG",
+  "Julio Maidana": "50 CRT F1 Team",
+  "Jᴀᴠɪᴇʀ Gɪᴏᴠɪɴᴀᴢᴢɪ": "313 Scuderia Ferrari",
+  "Samuel Guevara Salazar": "211 Scuderia Ferrari",
+  "Bongain François": "83 Foxtrot",
+  "Alexis Iceman": "00 CRT Competition",
+  "Blake Ezeh": "260 BRAWN Allwyn Academy",
+  "Cristian Ezpeleta": "99 Campos Racing F1",
+  "Vasvo Lao": "55 Williams F1 Team",
+  "Chema Burgues": "24 NISSAN PIONEER",
+  "Alan Campos": "43 Williams Racing",
+  "Roma Dos": "Roma Astur",
+  "Antonio Pinillos": "Infiniti Red Bull Racing F1 Team",
+  "Aimar Pedreira Sanchez": "Titán F1 Team",
+  "Dionysis Kalamakis": "21 Scuderia Ferrari by Vitality Motorsports",
+  "José Ortiz": "43 Campos Racing F1",
+  "Álvaro Redondo": "36 RBRF1 FTSE",
+  "Carlos Fragoso": "03 Kimoa Racing",
+  "André Prov": "Tortuga",
+  "1C3M4N .": "PREMA RACING",
+  "Ruben Ramirez": "25 Alpine OxxO",
+  "Ramonet Triki Trake": "WILLIAMS RACIN 20",
+};
+
+SRS.pilotos.forEach(function (piloto) {
+  piloto.equipo = EQUIPOS_T43_J2[piloto.nombre];
+});
+
+SRS.jornadas.slice(2).forEach(function (jornada) {
+  jornada.enfrentamientos.forEach(function (enfrentamiento) {
+    enfrentamiento.equipoA = EQUIPOS_T43_J2[enfrentamiento.managerA];
+    enfrentamiento.equipoB = EQUIPOS_T43_J2[enfrentamiento.managerB];
+  });
+});
+
+var RESULTADO_J2 = {
+  fuente: "https://igpmanager.com/app/d=result&id=70383009&tab=race",
+  fuenteQualy: "https://igpmanager.com/app/d=result&id=70383009&tab=qualifying",
+  vueltaRapida: "211 Scuderia Ferrari",
+  sancionadosSinL: [],
+  posiciones: {
+    "11 Racing Club": 1,
+    "17 Jordan Grand Prix": 2,
+    "12 Kimoa Racing F1 Team": 3,
+    "Сектор Газа": 4,
+    "71 Scuderia Ferrari": 5,
+    "777 Renault Qatar Airways Kimoa": 6,
+    "50 Rizia Royal Racing": 7,
+    "TheGoat Ferreira": 8,
+    "Red Bull Argen": 9,
+    "Patria Italia": 10,
+    "01 FORD MUSTANG": 11,
+    "50 CRT F1 Team": 12,
+    "313 Scuderia Ferrari": 13,
+    "211 Scuderia Ferrari": 14,
+    "83 Foxtrot": 15,
+    "00 CRT Competition": 16,
+    "260 BRAWN Allwyn Academy": 17,
+    "99 Campos Racing F1": 18,
+    "55 Williams F1 Team": 19,
+    "24 NISSAN PIONEER": 20,
+    "43 Williams Racing": 21,
+    "Roma Astur": 22,
+    "Infiniti Red Bull Racing F1 Team": 23,
+    "Titán F1 Team": 24,
+    "21 Scuderia Ferrari by Vitality Motorsports": 25,
+    "43 Campos Racing F1": 26,
+    "36 RBRF1 FTSE": 27,
+    "03 Kimoa Racing": 28,
+    "Tortuga": 29,
+    "PREMA RACING": 30,
+    "WILLIAMS RACIN 20": 31,
+    "25 Alpine OxxO": 32,
+  },
+  qualy: {
+    "55 Williams F1 Team": 1,
+    "43 Williams Racing": 2,
+    "01 FORD MUSTANG": 3,
+    "211 Scuderia Ferrari": 4,
+    "TheGoat Ferreira": 5,
+    "Patria Italia": 6,
+    "Red Bull Argen": 7,
+    "PREMA RACING": 8,
+    "WILLIAMS RACIN 20": 9,
+    "Roma Astur": 10,
+    "12 Kimoa Racing F1 Team": 11,
+    "71 Scuderia Ferrari": 12,
+    "00 CRT Competition": 13,
+    "313 Scuderia Ferrari": 14,
+    "Сектор Газа": 15,
+    "260 BRAWN Allwyn Academy": 16,
+    "50 Rizia Royal Racing": 17,
+    "11 Racing Club": 18,
+    "50 CRT F1 Team": 19,
+    "99 Campos Racing F1": 20,
+    "03 Kimoa Racing": 21,
+    "83 Foxtrot": 22,
+    "17 Jordan Grand Prix": 23,
+    "24 NISSAN PIONEER": 24,
+    "Infiniti Red Bull Racing F1 Team": 25,
+    "43 Campos Racing F1": 26,
+    "21 Scuderia Ferrari by Vitality Motorsports": 27,
+    "36 RBRF1 FTSE": 28,
+    "777 Renault Qatar Airways Kimoa": 29,
+    "Titán F1 Team": 30,
+    "Tortuga": 31,
+    "25 Alpine OxxO": 32,
+  },
+};
+
+function aplicarResultadoJ2(jornada, resultado) {
+  var equipoPorManager = EQUIPOS_T43_J2;
+  jornada.enfrentamientos.forEach(function (enfrentamiento) {
+    enfrentamiento.equipoA = equipoPorManager[enfrentamiento.managerA];
+    enfrentamiento.equipoB = equipoPorManager[enfrentamiento.managerB];
+    var posA = resultado.posiciones[enfrentamiento.equipoA];
+    var posB = resultado.posiciones[enfrentamiento.equipoB];
+    var qualyA = resultado.qualy[enfrentamiento.equipoA];
+    var qualyB = resultado.qualy[enfrentamiento.equipoB];
+    if (!posA || !posB || !qualyA || !qualyB) {
+      throw new Error("Faltan resultados de carrera o qualy para " + enfrentamiento.equipoA + " / " + enfrentamiento.equipoB);
+    }
+    enfrentamiento.posA = posA;
+    enfrentamiento.posB = posB;
+    enfrentamiento.qualyA = qualyA;
+    enfrentamiento.qualyB = qualyB;
+    enfrentamiento.ganador = posA < posB ? "A" : "B";
+    enfrentamiento.vueltaRapida =
+      resultado.vueltaRapida === enfrentamiento.equipoA ? "A" :
+      resultado.vueltaRapida === enfrentamiento.equipoB ? "B" : null;
+    enfrentamiento.sancionA =
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoA) !== -1 ? "Sin L" : null;
+    enfrentamiento.sancionB =
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoB) !== -1 ? "Sin L" : null;
+  });
+  jornada.completada = true;
+  jornada.resultado = {
+    fuente: resultado.fuente,
+    fuenteQualy: resultado.fuenteQualy,
+    importado: true,
+  };
+}
+
+aplicarResultadoJ2(SRS.jornadas[1], RESULTADO_J2);

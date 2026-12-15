@@ -131,11 +131,11 @@ function crearClasificacion() {
     SRS.jornadas.forEach(function (jornada) {
       if (!jornada.completada) return;
       jornada.enfrentamientos.forEach(function (enfrentamiento) {
-        if (enfrentamiento.equipoA === piloto.equipo) {
+        if (enfrentamiento.managerA === piloto.nombre || (!enfrentamiento.managerA && enfrentamiento.equipoA === piloto.equipo)) {
           puntos += puntosEnfrentamiento(enfrentamiento, "A");
           if (enfrentamiento.ganador === "A") duelosGanados++;
         }
-        if (enfrentamiento.equipoB === piloto.equipo) {
+        if (enfrentamiento.managerB === piloto.nombre || (!enfrentamiento.managerB && enfrentamiento.equipoB === piloto.equipo)) {
           puntos += puntosEnfrentamiento(enfrentamiento, "B");
           if (enfrentamiento.ganador === "B") duelosGanados++;
         }

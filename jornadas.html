@@ -71,9 +71,9 @@
         var qa = e.qualyA ? " · Q" + e.qualyA : "";
         var qb = e.qualyB ? " · Q" + e.qualyB : "";
         html += '<div class="duelo">' +
-          '<div class="lado ' + ca + '">' + linkManager(nombreDe(e.equipoA)) + "<small>" + e.equipoA + "</small><b>" + pa + qa + "</b></div>" +
+          '<div class="lado ' + ca + '">' + linkManager(e.managerA || nombreDe(e.equipoA)) + "<small>" + e.equipoA + "</small><b>" + pa + qa + "</b></div>" +
           '<div class="vs">VS</div>' +
-          '<div class="lado ' + cb + '">' + linkManager(nombreDe(e.equipoB)) + "<small>" + e.equipoB + "</small><b>" + pb + qb + "</b></div>" +
+          '<div class="lado ' + cb + '">' + linkManager(e.managerB || nombreDe(e.equipoB)) + "<small>" + e.equipoB + "</small><b>" + pb + qb + "</b></div>" +
           "</div>";
       });
       if (j.enfrentamientos.length === 0) html = '<p class="vacio">Emparejamientos pendientes</p>';
