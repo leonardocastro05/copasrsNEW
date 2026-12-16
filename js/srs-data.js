@@ -47,7 +47,7 @@ var ESCUDERIAS = [
   },
   {
     nombre: "Titan F1 Team",
-    fondo: "#4b9a50",
+    fondo: "#3eff4b",
     texto: "#ffffff",
     capitan: "Aimar Pedreira Sanchez",
     pilotos: ["Aimar Pedreira Sanchez", "1C3M4N .", "Fab Man", "Milite Ignoto"],
@@ -82,7 +82,7 @@ var ESCUDERIAS = [
   },
   {
     nombre: "CRT Competition",
-    fondo: "#006b00",
+    fondo: "#034703",
     texto: "#ffffff",
     capitan: "Alexis Iceman",
     pilotos: ["Alexis Iceman", "Roma Dos", "Julio Maidana", "Leoo Ferreira"],
