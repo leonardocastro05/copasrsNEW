@@ -513,7 +513,7 @@ var RESULTADO_J3 = {
   },
 };
 
-function aplicarResultadoJ3(jornada, resultado) {
+function aplicarResultadoJornada(jornada, resultado) {
   jornada.enfrentamientos.forEach(function (enfrentamiento) {
     var posA = resultado.posiciones[enfrentamiento.equipoA];
     var posB = resultado.posiciones[enfrentamiento.equipoB];
@@ -531,9 +531,11 @@ function aplicarResultadoJ3(jornada, resultado) {
       resultado.vueltaRapida === enfrentamiento.equipoA ? "A" :
       resultado.vueltaRapida === enfrentamiento.equipoB ? "B" : null;
     enfrentamiento.sancionA =
-      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoA) !== -1 ? "Sin L" : null;
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoA) !== -1 ? "Sin L" :
+      (resultado.noClasificados || []).indexOf(enfrentamiento.equipoA) !== -1 ? "NC" : null;
     enfrentamiento.sancionB =
-      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoB) !== -1 ? "Sin L" : null;
+      resultado.sancionadosSinL.indexOf(enfrentamiento.equipoB) !== -1 ? "Sin L" :
+      (resultado.noClasificados || []).indexOf(enfrentamiento.equipoB) !== -1 ? "NC" : null;
   });
   jornada.completada = true;
   jornada.resultado = {
@@ -543,4 +545,82 @@ function aplicarResultadoJ3(jornada, resultado) {
   };
 }
 
-aplicarResultadoJ3(SRS.jornadas[2], RESULTADO_J3);
+aplicarResultadoJornada(SRS.jornadas[2], RESULTADO_J3);
+
+var RESULTADO_J4 = {
+  fuente: "https://igpmanager.com/app/d=result&id=70383011&tab=race",
+  fuenteQualy: "https://igpmanager.com/app/d=result&id=70383011&tab=qualifying",
+  vueltaRapida: "Tortuga",
+  sancionadosSinL: [],
+  noClasificados: ["36 RBRF1 FTSE"],
+  posiciones: {
+    "11 Racing Club": 1,
+    "17 Jordan Grand Prix": 2,
+    "71 Scuderia Ferrari": 3,
+    "313 Scuderia Ferrari": 4,
+    "43 Williams Racing": 5,
+    "55 Williams F1 Team": 6,
+    "50 Rizia Royal Racing": 7,
+    "43 Campos Racing F1": 8,
+    "Сектор Газа": 9,
+    "Roma Astur": 10,
+    "01 FORD MUSTANG": 11,
+    "Tortuga": 12,
+    "TheGoat Ferreira": 13,
+    "211 Scuderia Ferrari": 14,
+    "24 NISSAN PIONEER": 15,
+    "777 Renault Qatar Airways Kimoa": 16,
+    "25 Alpine OxxO": 17,
+    "Red Bull Argen": 18,
+    "50 CRT F1 Team": 19,
+    "00 CRT Competition": 20,
+    "12 Kimoa Racing F1 Team": 21,
+    "Titán F1 Team": 22,
+    "Infiniti Red Bull Racing F1 Team": 23,
+    "99 Campos Racing F1": 24,
+    "03 Kimoa Racing": 25,
+    "WILLIAMS RACIN 20": 26,
+    "PREMA RACING": 27,
+    "260 BRAWN Allwyn Academy": 28,
+    "83 Foxtrot": 29,
+    "Patria Italia": 30,
+    "21 Scuderia Ferrari by Vitality Motorsports": 31,
+    "36 RBRF1 FTSE": 32,
+  },
+  qualy: {
+    "50 CRT F1 Team": 1,
+    "03 Kimoa Racing": 2,
+    "11 Racing Club": 3,
+    "313 Scuderia Ferrari": 4,
+    "83 Foxtrot": 5,
+    "Titán F1 Team": 6,
+    "Patria Italia": 7,
+    "PREMA RACING": 8,
+    "21 Scuderia Ferrari by Vitality Motorsports": 9,
+    "Roma Astur": 10,
+    "50 Rizia Royal Racing": 11,
+    "43 Williams Racing": 12,
+    "71 Scuderia Ferrari": 13,
+    "17 Jordan Grand Prix": 14,
+    "777 Renault Qatar Airways Kimoa": 15,
+    "43 Campos Racing F1": 16,
+    "55 Williams F1 Team": 17,
+    "12 Kimoa Racing F1 Team": 18,
+    "01 FORD MUSTANG": 19,
+    "99 Campos Racing F1": 20,
+    "Tortuga": 21,
+    "Сектор Газа": 22,
+    "Red Bull Argen": 23,
+    "00 CRT Competition": 24,
+    "260 BRAWN Allwyn Academy": 25,
+    "25 Alpine OxxO": 26,
+    "24 NISSAN PIONEER": 27,
+    "TheGoat Ferreira": 28,
+    "211 Scuderia Ferrari": 29,
+    "Infiniti Red Bull Racing F1 Team": 30,
+    "WILLIAMS RACIN 20": 31,
+    "36 RBRF1 FTSE": 32,
+  },
+};
+
+aplicarResultadoJornada(SRS.jornadas[3], RESULTADO_J4);
